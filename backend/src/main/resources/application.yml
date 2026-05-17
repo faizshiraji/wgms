@@ -1,0 +1,61 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/wgms_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:wgms_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:wgms_pass_2024}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:wgms_jwt_secret_key_change_in_production_2024}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+wgms:
+  ingest:
+    api-key: ${INGEST_API_KEY:wgms-ingest-dev-key}
+  bridge:
+    enabled: true
+    auto-start: true
+    auto-restart: true
+    port: ${BRIDGE_PORT:3001}
+    backend-url: ${BACKEND_URL:http://localhost:8080}
+    external-base-url: ${BRIDGE_EXTERNAL_URL:}
+    node-executable: ${NODE_EXECUTABLE:node}
+    working-dir: ${BRIDGE_WORKING_DIR:}
+    sync-interval-sec: ${SYNC_INTERVAL_SEC:120}
+    chrome-path: ${CHROME_PATH:}
+    log-file: ${WGMS_BRIDGE_LOG_FILE:.run/bridge.log}
+    startup-timeout-sec: 120
+    health-check-interval-ms: 30000
+  media:
+    storage-dir: ${WGMS_MEDIA_DIR:.run/media}
+  nlp:
+    enabled: true
+    ticket-threshold: 0.55
+    resolution-suggest-threshold: 0.72
+    auto-resolve-threshold: 0.88
+    auto-resolve-enabled: false
+    thread-window-minutes: 30
+    thread-max-messages: 15
+    client-burst-count: 2
+    model-version: plan-a-v1
+
+logging:
+  level:
+    com.mimebd.wgms: INFO

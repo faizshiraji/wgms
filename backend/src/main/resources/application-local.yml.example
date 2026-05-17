@@ -1,0 +1,11 @@
+# Copy to application-local.yml and set your MySQL password, or use .env + scripts/run-backend.sh
+# WhatsApp bridge starts automatically with the backend (wgms.bridge.* in application.yml).
+# Requires: Node.js, npm install in whatsapp-bridge/, Google Chrome for Puppeteer.
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/wgms?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: ${MYSQL_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate

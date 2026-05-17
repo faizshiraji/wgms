@@ -1,0 +1,16 @@
+.env
+.env.local
+backend/src/main/resources/application-local.yml
+node_modules/
+frontend/dist/
+backend/target/
+ingestion/exports/*.txt
+whatsapp-bridge/node_modules/
+whatsapp-bridge/.wwebjs_auth/
+whatsapp-bridge/.wwebjs_cache/
+__pycache__/
+*.pyc
+.DS_Store
+.run/
+.cursor/
+*.log
